@@ -54,3 +54,19 @@ export async function ensureNutricionistaProfile(user) {
   }
 }
 
+
+/**
+ * Test connection to Neon database by performing a simple query.
+ */
+export async function testConnection() {
+  try {
+    const { data, error } = await neonClient.sql`SELECT 1`;
+    if (error) {
+      console.error('Neon connection test failed:', error);
+    } else {
+      console.log('Neon connection successful, result:', data);
+    }
+  } catch (err) {
+    console.error('Error during Neon connection test:', err);
+  }
+}
